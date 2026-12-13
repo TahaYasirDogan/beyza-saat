@@ -4,8 +4,8 @@
 
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Butikte canlı İstanbul saati ---------- */
-  const canliEl = document.querySelector("[data-istanbul]");
+  /* ---------- Butikte canlı saat (Samsun, Türkiye saati) ---------- */
+  const canliEl = document.querySelector("[data-saat-canli]");
   if (canliEl) {
     const bicim = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" });
     const guncelle = () => { canliEl.textContent = bicim.format(new Date()); };
