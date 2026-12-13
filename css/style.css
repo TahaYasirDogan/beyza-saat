@@ -569,3 +569,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero .dugme.acik::before { background: var(--altin); }
 .duyuru a { color: var(--altin-acik); }
 .sepet-say { background: var(--altin); color: var(--murekkep); }
+a.kart-sepet { display: flex; align-items: center; justify-content: center; }
+.kart-alt .fiyat.soru { font-size: 12px; letter-spacing: .08em; color: var(--celik); }
+.kart { display: flex; flex-direction: column; }
+.kart .kart-sepet { margin-top: auto; }
+.kart .kart-alt { margin-bottom: 16px; }
+.kart-gorsel .rozet.lal { background: var(--lal); }
