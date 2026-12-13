@@ -86,4 +86,88 @@
     form.style.display = "none";
     document.querySelector(".bulten .tesekkur").style.display = "block";
   });
+
+  /* ---------- Sepet (ön yüz; ödeme sayfası henüz yok) ---------- */
+  const tl = n => n.toLocaleString("tr-TR") + " TL";
+  const ANAHTAR = "beyza-sepet";
+  let sepet = [];
+  try { sepet = JSON.parse(localStorage.getItem(ANAHTAR) || "[]"); if (!Array.isArray(sepet)) sepet = []; } catch (e) { sepet = []; }
+  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(sepet)); } catch (e) {} };
+
+  const sepetEl = document.querySelector(".sepet");
+  const ortEl = document.querySelector(".sepet-ort");
+  const listeEl = document.querySelector(".sepet-liste");
+  const sayEl = document.querySelector(".sepet-say");
+  const cantaBtn = document.querySelector(".canta");
+  const bildirimEl = document.querySelector(".bildirim");
+  const kac = () => sepet.reduce((t, u) => t + u.adet, 0);
+
+  function ciz() {
+    const adet = kac(), toplam = sepet.reduce((t, u) => t + u.adet * u.fiyat, 0);
+    sayEl.hidden = adet === 0; sayEl.textContent = adet;
+    sepetEl.classList.toggle("bos", adet === 0);
+    sepetEl.querySelector(".sepet-adet").textContent = adet ? `(${adet})` : "";
+    sepetEl.querySelector(".sepet-ara").textContent = tl(toplam);
+    sepetEl.querySelector(".sepet-toplam").textContent = tl(toplam);
+    listeEl.textContent = "";
+    sepet.forEach(u => {
+      const li = document.createElement("li");
+      li.innerHTML = `<img alt=""><div><h3></h3><div class="birim"></div>
+        <div class="adet"><button data-islem="eksi" aria-label="Bir azalt">−</button><output></output><button data-islem="arti" aria-label="Bir artır">+</button></div>
+        <div><button class="sil" data-islem="sil">Kaldır</button></div></div><div class="tutar"></div>`;
+      li.querySelector("img").src = u.img;
+      li.querySelector("h3").textContent = u.ad;
+      li.querySelector(".birim").textContent = tl(u.fiyat);
+      li.querySelector("output").textContent = u.adet;
+      li.querySelector(".tutar").textContent = tl(u.adet * u.fiyat);
+      li.dataset.id = u.id;
+      listeEl.appendChild(li);
+    });
+  }
+
+  function sepetiAc() {
+    bildirimEl.classList.remove("goster");
+    ortEl.hidden = false; requestAnimationFrame(() => ortEl.classList.add("acik"));
+    sepetEl.classList.add("acik"); sepetEl.setAttribute("aria-hidden", "false");
+    cantaBtn.setAttribute("aria-expanded", "true");
+    sepetEl.querySelector(".sepet-kapat").focus();
+  }
+  function sepetiKapat() {
+    ortEl.classList.remove("acik"); setTimeout(() => { ortEl.hidden = true; }, 500);
+    sepetEl.classList.remove("acik"); sepetEl.setAttribute("aria-hidden", "true");
+    cantaBtn.setAttribute("aria-expanded", "false");
+  }
+  let bildirimZaman;
+  function bildir(m) {
+    bildirimEl.textContent = m; bildirimEl.classList.add("goster");
+    clearTimeout(bildirimZaman); bildirimZaman = setTimeout(() => bildirimEl.classList.remove("goster"), 2600);
+  }
+
+  document.querySelectorAll(".sepete").forEach(btn => btn.addEventListener("click", () => {
+    const d = btn.dataset, var_ = sepet.find(u => u.id === d.id);
+    if (var_) var_.adet++; else sepet.push({ id: d.id, ad: d.ad, fiyat: +d.fiyat, img: d.img, adet: 1 });
+    kaydet(); ciz();
+    sayEl.classList.remove("zipla"); void sayEl.offsetWidth; sayEl.classList.add("zipla");
+    const yazi = btn.querySelector("span") || btn, eski = yazi.textContent;
+    btn.classList.add("eklendi"); yazi.textContent = "Sepete eklendi";
+    setTimeout(() => { btn.classList.remove("eklendi"); yazi.textContent = eski; }, 1800);
+    bildir(`${d.ad} sepetinize eklendi.`);
+  }));
+
+  listeEl.addEventListener("click", e => {
+    const b = e.target.closest("[data-islem]"); if (!b) return;
+    const id = b.closest("li").dataset.id, u = sepet.find(x => x.id === id); if (!u) return;
+    if (b.dataset.islem === "arti") u.adet++;
+    else if (b.dataset.islem === "eksi") u.adet = Math.max(1, u.adet - 1);
+    else sepet = sepet.filter(x => x.id !== id);
+    kaydet(); ciz();
+  });
+
+  cantaBtn.addEventListener("click", sepetiAc);
+  sepetEl.querySelector(".sepet-kapat").addEventListener("click", sepetiKapat);
+  ortEl.addEventListener("click", sepetiKapat);
+  sepetEl.querySelector(".sepet-bos a").addEventListener("click", sepetiKapat);
+  addEventListener("keydown", e => { if (e.key === "Escape" && sepetEl.classList.contains("acik")) sepetiKapat(); });
+  sepetEl.querySelector(".sepet-odeme").addEventListener("click", () => { sepetEl.querySelector(".sepet-not").hidden = false; });
+  ciz();
 })();

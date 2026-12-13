@@ -435,3 +435,95 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .baslik { letter-spacing: -.025em; }
 .b-xl { letter-spacing: -.04em; }
+
+/* ============ Alışveriş ============ */
+.canta { position: relative; }
+.sepet-say {
+  position: absolute; top: -2px; right: -10px; min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 9px; background: var(--lal-parlak); color: #fff;
+  font-size: 10px; line-height: 17px; text-align: center; font-weight: 500; letter-spacing: 0;
+}
+.sepet-say.zipla { animation: zipla .5s var(--yavas); }
+@keyframes zipla { 40% { transform: scale(1.35); } }
+
+/* Ürün kartı */
+.kart { position: relative; display: flex; flex-direction: column; }
+.kart-gorsel { display: block; }
+.kart-alt h3 a:hover { color: var(--lal); }
+.kart-alt .fiyat { margin: 4px 0 0; font-size: 15px; font-weight: 400; color: var(--murekkep); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kart-sepet {
+  margin-top: 16px; height: 46px; width: 100%;
+  border: 1px solid var(--murekkep); font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  transition: background .4s var(--yavas), color .4s var(--yavas), border-color .4s;
+}
+.kart-sepet:hover { background: var(--murekkep); color: var(--platin); }
+.kart-sepet.eklendi, .sepete.eklendi { background: var(--lal); border-color: var(--lal); color: var(--platin); }
+.sepete.eklendi span { color: var(--platin); }
+
+/* Öne çıkan fiyat */
+.yeni-fiyat { font-family: var(--serif); font-variation-settings: "opsz" 11; font-weight: 500; font-size: 32px; margin: 0 0 28px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.yeni-fiyat small { font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--lal-acik); letter-spacing: .04em; }
+.yeni .ozellikler { margin-bottom: 32px; }
+
+/* Güven şeridi */
+.guven {
+  list-style: none; margin: 88px 0 0; padding: 34px 0 0; border-top: 1px solid var(--sis);
+  display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px;
+}
+.guven li { display: flex; gap: 16px; align-items: flex-start; }
+.guven svg { width: 30px; height: 30px; flex: none; stroke: var(--lal); fill: none; stroke-width: 1.1; stroke-linejoin: round; }
+.guven strong { display: block; font-weight: 400; font-size: 15px; }
+.guven span { display: block; font-size: 13px; color: var(--celik); margin-top: 2px; line-height: 1.5; }
+
+/* Mini sepet */
+.sepet-ort { position: fixed; inset: 0; z-index: 50; background: rgba(12,14,17,.5); opacity: 0; transition: opacity .5s var(--yavas); }
+.sepet-ort.acik { opacity: 1; }
+.sepet {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 51; width: min(440px, 100%);
+  background: var(--platin); color: var(--murekkep);
+  display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .6s var(--yavas); visibility: hidden;
+}
+.sepet.acik { transform: none; visibility: visible; }
+.sepet-ust { display: flex; justify-content: space-between; align-items: center; padding: 26px 28px; border-bottom: 1px solid var(--sis); }
+.sepet-ust h2 { margin: 0; font-family: var(--serif); font-variation-settings: "opsz" 11; font-weight: 500; font-size: 26px; }
+.sepet-adet { font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--celik); margin-left: 6px; }
+.sepet-kapat { width: 44px; height: 44px; display: grid; place-items: center; margin-right: -12px; }
+.sepet-bos { padding: 48px 28px; text-align: center; color: var(--celik); }
+.sepet-bos p { margin: 0 0 26px; }
+.sepet-liste { list-style: none; margin: 0; padding: 0 28px; overflow-y: auto; flex: 1; }
+.sepet-liste li { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--sis); align-items: start; }
+.sepet-liste img { width: 84px; height: 104px; object-fit: cover; }
+.sepet-liste h3 { margin: 0 0 4px; font-family: var(--serif); font-variation-settings: "opsz" 11; font-weight: 500; font-size: 19px; line-height: 1.2; }
+.sepet-liste .birim { font-size: 13px; color: var(--celik); }
+.adet { display: inline-flex; align-items: center; margin-top: 12px; border: 1px solid var(--sis); }
+.adet button { width: 34px; height: 34px; font-size: 16px; }
+.adet button:hover { color: var(--lal); }
+.adet output { min-width: 26px; text-align: center; font-size: 14px; }
+.sil { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--celik); text-decoration: underline; text-underline-offset: 3px; min-height: 34px; }
+.sil:hover { color: var(--lal); }
+.sepet-liste .tutar { font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.sepet-alt { padding: 22px 28px 28px; border-top: 1px solid var(--sis); background: #fff; }
+.sepet-satir { display: flex; justify-content: space-between; font-size: 14px; color: var(--celik); padding: 4px 0; }
+.sepet-satir.toplam { color: var(--murekkep); font-size: 17px; font-weight: 400; padding: 12px 0 18px; }
+.sepet-odeme { width: 100%; }
+.sepet-not { font-size: 13px; color: var(--lal); margin: 14px 0 0; line-height: 1.5; }
+.sepet.bos .sepet-liste, .sepet.bos .sepet-alt { display: none; }
+.sepet:not(.bos) .sepet-bos { display: none; }
+
+/* Bildirim */
+.bildirim {
+  position: fixed; left: 50%; bottom: 28px; z-index: 60; transform: translate(-50%, 20px);
+  background: var(--murekkep); color: var(--platin); padding: 14px 22px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s var(--yavas);
+  border-left: 3px solid var(--lal-parlak); max-width: calc(100% - 40px);
+}
+.bildirim.goster { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1100px) { .guven { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) {
+  .guven { grid-template-columns: 1fr; margin-top: 64px; }
+  .sepet-liste li { grid-template-columns: 70px 1fr; }
+  .sepet-liste img { width: 70px; height: 88px; }
+  .sepet-liste .tutar { grid-column: 2; text-align: left; }
+}

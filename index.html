@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beyza Saat — İstanbul'da el işçiliği saatler</title>
-  <meta name="claude:search" content="Beyza Saat adlı üst segment mekanik saat markasının ana sayfası. Tam ekran beyaz kadranlı saat videosu, öne çıkan model, dört koleksiyon, zanaat, atölye, butik ve bülten bölümleri. Mürekkep siyahı, platin ve koyu lâl kırmızısı tonlarında, Bodoni başlıklı lüks saat sitesi.">
+  <meta name="claude:search" content="Beyza Saat adlı üst segment mekanik saat markasının ana sayfası. Tam ekran beyaz kadranlı saat videosu, öne çıkan model, fiyatlı ürün kartları, sepet, zanaat, atölye, butik ve bülten bölümleri. Mürekkep siyahı, platin ve koyu lâl kırmızısı tonlarında, Bodoni başlıklı lüks saat sitesi.">
   <meta name="description" content="Beyza Saat: beyaz kadranlar, el ile bitirilmiş mekanizmalar. İstanbul'da tasarlanan üst segment mekanik saatler.">
   <meta name="theme-color" content="#0C0E11">
   <link rel="icon" href="assets/logo/beyza-monogram.svg" type="image/svg+xml">
@@ -31,10 +31,10 @@
   <div class="ust-ic">
     <button class="menu-ac" aria-label="Menüyü aç"><i></i><i></i></button>
     <nav class="menu" aria-label="Ana menü">
-      <a href="#koleksiyonlar">Koleksiyonlar</a>
+      <a href="#koleksiyonlar">Mağaza</a>
+      <a href="#yeni">Yeni</a>
       <a href="#zanaat">Zanaat</a>
       <a href="#maison">Maison</a>
-      <a href="#hizmetler">Hizmetler</a>
     </nav>
     <a class="logo" href="#" aria-label="Beyza Saat ana sayfa">
       <svg class="logo-mono"><use href="#monogram"/></svg>
@@ -45,14 +45,15 @@
       <a class="yazi" href="#butik">Butikler</a>
       <button class="ikon-btn" aria-label="Ara"><svg class="ikon" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button>
       <button class="ikon-btn" aria-label="Hesabım"><svg class="ikon" viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 18c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg></button>
-      <button class="ikon-btn canta" aria-label="Seçimlerim"><svg class="ikon" viewBox="0 0 20 20"><path d="M3.5 6.5h13l-1 11h-11z"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg></button>
+      <button class="ikon-btn canta" aria-label="Sepet" aria-controls="sepet" aria-expanded="false"><svg class="ikon" viewBox="0 0 20 20"><path d="M3.5 6.5h13l-1 11h-11z"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg><span class="sepet-say" hidden>0</span></button>
     </div>
   </div>
 </header>
 
 <nav class="panel" aria-label="Mobil menü">
   <button class="kapat">Kapat</button>
-  <a href="#koleksiyonlar">Koleksiyonlar</a>
+  <a href="#koleksiyonlar">Mağaza</a>
+  <a href="#yeni">Yeni</a>
   <a href="#zanaat">Zanaat</a>
   <a href="#maison">Maison</a>
   <a href="#hizmetler">Hizmetler</a>
@@ -79,7 +80,7 @@
       </div>
       <div class="hero-alt solgun">
         <p>Bembeyaz bir kadran, tek bir lâl saniye ibresi. İstanbul'da tasarlanan, az sayıda üretilen mekanik saatler.</p>
-        <a class="dugme acik" href="#koleksiyonlar"><span>Koleksiyonu keşfedin</span></a>
+        <a class="dugme acik" href="#koleksiyonlar"><span>Alışverişe başlayın</span></a>
       </div>
     </div>
     <div class="hero-kaydir" aria-hidden="true"></div>
@@ -112,9 +113,10 @@
           <div><dt>Kadran</dt><dd>Gümüş, fırçalanmış şampanya ay diski</dd></div>
           <div><dt>Seri</dt><dd>Numaralı, 88 adet</dd></div>
         </dl>
+        <p class="yeni-fiyat belir g4">148.500 TL <small>12 aya varan taksit</small></p>
         <div class="fiyat-satir belir g4">
-          <a class="dugme acik" href="#butik"><span>Randevu alın</span></a>
-          <a class="baglanti" href="#koleksiyonlar">Tüm modeller <svg><use href="#ok"/></svg></a>
+          <button class="dugme acik sepete" data-id="mehtap" data-ad="Mehtap Otomatik 40" data-fiyat="148500" data-img="assets/img/pexels-278299.jpg"><span>Sepete ekle</span></button>
+          <a class="baglanti" href="#butik">Butikte deneyin <svg><use href="#ok"/></svg></a>
         </div>
       </div>
     </div>
@@ -125,29 +127,39 @@
     <div class="ic">
       <div class="koleksiyon-ust">
         <div>
-          <span class="etiket belir">Koleksiyonlar</span>
+          <span class="etiket belir">Mağaza</span>
           <h2 class="baslik b-l belir g2">Dört saat, <em>dört karakter</em></h2>
         </div>
         <a class="baglanti belir g3" href="#">Tümünü görün <svg><use href="#ok"/></svg></a>
       </div>
       <div class="izgara">
-        <a class="kart belir" href="#">
-          <div class="kart-gorsel"><span class="rozet lal">Yeni</span><img src="assets/img/pexels-5058216.jpg" alt="Pembe altın kasalı, beyaz kadranlı, kahverengi deri kayışlı saat" loading="lazy"></div>
-          <div class="kart-alt"><div><h3>Seher</h3><p>Pembe altın · Beyaz kadran</p></div><svg class="ok" width="16" height="8"><use href="#ok"/></svg></div>
-        </a>
-        <a class="kart belir g2" href="#">
-          <div class="kart-gorsel"><span class="rozet">Klasik</span><img src="assets/img/pexels-5421271.jpg" alt="Roma rakamlı beyaz kadranı ve siyah deri kayışıyla ince çelik saat" loading="lazy"></div>
-          <div class="kart-alt"><div><h3>Divan</h3><p>Çelik · Roma rakamları</p></div><svg class="ok" width="16" height="8"><use href="#ok"/></svg></div>
-        </a>
-        <a class="kart belir g3" href="#">
-          <div class="kart-gorsel"><span class="rozet">Lâl kayış</span><img src="assets/img/pexels-34837833.jpg" alt="Beyaz kadranlı, bordo deri kayışlı çelik saat" loading="lazy"></div>
-          <div class="kart-alt"><div><h3>Lâl</h3><p>Çelik · Lâl kayış</p></div><svg class="ok" width="16" height="8"><use href="#ok"/></svg></div>
-        </a>
-        <a class="kart belir g4" href="#">
-          <div class="kart-gorsel"><span class="rozet">Tarihli</span><img src="assets/img/pexels-8421804.jpg" alt="Siyah kadranlı, tarih pencereli saat" loading="lazy"></div>
-          <div class="kart-alt"><div><h3>Gece</h3><p>Çelik · Gece kadranı</p></div><svg class="ok" width="16" height="8"><use href="#ok"/></svg></div>
-        </a>
+        <article class="kart belir">
+          <a class="kart-gorsel" href="#"><span class="rozet lal">Yeni</span><img src="assets/img/pexels-5058216.jpg" alt="Pembe altın kasalı, beyaz kadranlı, kahverengi deri kayışlı saat" loading="lazy"></a>
+          <div class="kart-alt"><div><h3><a href="#">Seher</a></h3><p>Pembe altın · Beyaz kadran</p></div><p class="fiyat">212.000 TL</p></div>
+          <button class="kart-sepet sepete" data-id="seher" data-ad="Beyza Seher" data-fiyat="212000" data-img="assets/img/pexels-5058216.jpg">Sepete ekle</button>
+        </article>
+        <article class="kart belir g2">
+          <a class="kart-gorsel" href="#"><span class="rozet">Klasik</span><img src="assets/img/pexels-5421271.jpg" alt="Roma rakamlı beyaz kadranı ve siyah deri kayışıyla ince çelik saat" loading="lazy"></a>
+          <div class="kart-alt"><div><h3><a href="#">Divan</a></h3><p>Çelik · Roma rakamları</p></div><p class="fiyat">96.500 TL</p></div>
+          <button class="kart-sepet sepete" data-id="divan" data-ad="Beyza Divan" data-fiyat="96500" data-img="assets/img/pexels-5421271.jpg">Sepete ekle</button>
+        </article>
+        <article class="kart belir g3">
+          <a class="kart-gorsel" href="#"><span class="rozet">Çok satan</span><img src="assets/img/pexels-34837833.jpg" alt="Beyaz kadranlı, bordo deri kayışlı çelik saat" loading="lazy"></a>
+          <div class="kart-alt"><div><h3><a href="#">Lâl</a></h3><p>Çelik · Lâl kayış</p></div><p class="fiyat">89.000 TL</p></div>
+          <button class="kart-sepet sepete" data-id="lal" data-ad="Beyza Lâl" data-fiyat="89000" data-img="assets/img/pexels-34837833.jpg">Sepete ekle</button>
+        </article>
+        <article class="kart belir g4">
+          <a class="kart-gorsel" href="#"><span class="rozet">Tarihli</span><img src="assets/img/pexels-8421804.jpg" alt="Siyah kadranlı, tarih pencereli saat" loading="lazy"></a>
+          <div class="kart-alt"><div><h3><a href="#">Gece</a></h3><p>Çelik · Gece kadranı</p></div><p class="fiyat">104.000 TL</p></div>
+          <button class="kart-sepet sepete" data-id="gece" data-ad="Beyza Gece" data-fiyat="104000" data-img="assets/img/pexels-8421804.jpg">Sepete ekle</button>
+        </article>
       </div>
+      <ul class="guven">
+        <li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9z"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><strong>Ücretsiz ve sigortalı kargo</strong><span>Türkiye'nin her yerine, 1–3 iş günü</span></div></li>
+        <li><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg><div><strong>5 yıl garanti</strong><span>Orijinallik sertifikasıyla</span></div></li>
+        <li><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="1"/><path d="M3 12h26M8 20h6"/></svg><div><strong>12 aya varan taksit</strong><span>Tüm banka kartlarına</span></div></li>
+        <li><svg viewBox="0 0 32 32"><path d="M6 12a10 10 0 1 1 1 9"/><path d="M6 5v7h7"/></svg><div><strong>30 gün koşulsuz iade</strong><span>Kargo ücreti bizden</span></div></li>
+      </ul>
     </div>
   </section>
 
@@ -279,6 +291,28 @@
   </section>
 </main>
 
+<!-- MİNİ SEPET -->
+<div class="sepet-ort" hidden></div>
+<aside class="sepet" id="sepet" aria-label="Sepetiniz" aria-hidden="true">
+  <div class="sepet-ust">
+    <h2>Sepetiniz <span class="sepet-adet"></span></h2>
+    <button class="sepet-kapat" aria-label="Sepeti kapat"><svg viewBox="0 0 20 20" class="ikon"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  </div>
+  <div class="sepet-bos">
+    <p>Sepetiniz şu an boş.</p>
+    <a class="dugme koyu" href="#koleksiyonlar"><span>Saatleri inceleyin</span></a>
+  </div>
+  <ul class="sepet-liste"></ul>
+  <div class="sepet-alt">
+    <div class="sepet-satir"><span>Ara toplam</span><span class="sepet-ara">0 TL</span></div>
+    <div class="sepet-satir"><span>Kargo</span><span>Ücretsiz</span></div>
+    <div class="sepet-satir toplam"><span>Toplam</span><span class="sepet-toplam">0 TL</span></div>
+    <button class="dugme lal sepet-odeme"><span>Ödemeye geç</span></button>
+    <p class="sepet-not" hidden>Ödeme sayfası yakında açılacak. Siparişiniz için butiğimize ulaşabilirsiniz.</p>
+  </div>
+</aside>
+<div class="bildirim" role="status" aria-live="polite"></div>
+
 <footer class="alt">
   <div class="ic">
     <div class="alt-ust">
@@ -291,7 +325,7 @@
       </div>
       <div>
         <h4>Koleksiyonlar</h4>
-        <ul><li><a href="#">Mehtap</a></li><li><a href="#">Seher</a></li><li><a href="#">Divan</a></li><li><a href="#">Lâl</a></li><li><a href="#">Gece</a></li></ul>
+        <ul><li><a href="#koleksiyonlar">Tüm saatler</a></li><li><a href="#">Mehtap</a></li><li><a href="#">Seher</a></li><li><a href="#">Divan</a></li><li><a href="#">Lâl</a></li><li><a href="#">Gece</a></li></ul>
       </div>
       <div>
         <h4>Maison</h4>
@@ -299,7 +333,7 @@
       </div>
       <div>
         <h4>Hizmetler</h4>
-        <ul><li><a href="#hizmetler">Bakım</a></li><li><a href="#hizmetler">Kişiselleştirme</a></li><li><a href="#">İletişim</a></li><li><a href="#">SSS</a></li></ul>
+        <ul><li><a href="#hizmetler">Bakım</a></li><li><a href="#hizmetler">Kişiselleştirme</a></li><li><a href="#">Kargo ve iade</a></li><li><a href="#">Sipariş takibi</a></li><li><a href="#">İletişim</a></li></ul>
       </div>
     </div>
     <div class="alt-alt">
