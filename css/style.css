@@ -575,3 +575,8 @@ a.kart-sepet { display: flex; align-items: center; justify-content: center; }
 .kart .kart-sepet { margin-top: auto; }
 .kart .kart-alt { margin-bottom: 16px; }
 .kart-gorsel .rozet.lal { background: var(--lal); }
+/* SVG logo (orijinalden yeniden çizildi) */
+.logo-yazi { display: block; height: 74px; width: auto; transition: height .5s var(--yavas); }
+.ust.dolu .logo-yazi { height: 46px; }
+.alt .logo-mono { width: 96px; height: 96px; box-shadow: none; margin-bottom: 14px; }
+@media (max-width: 860px) { .logo-yazi { height: 54px; } .ust.dolu .logo-yazi { height: 38px; } }
