@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" role="img" aria-label="Beyza Saat">
+  <!-- Monogram: kasa çemberi, 12 konumunda taç/indeks elması, serif B -->
+  <g transform="translate(180 42)" fill="none" stroke="#0C0E11">
+    <circle r="30" stroke-width="1"/>
+    <circle r="26" stroke-width="0.5" opacity=".6"/>
+    <path d="M0 -36 L3 -32 L0 -28 L-3 -32 Z" fill="#6E1423" stroke="none"/>
+    <text x="0" y="11" text-anchor="middle" font-family="'Bodoni Moda', Didot, 'Times New Roman', serif" font-size="34" font-weight="400" fill="#0C0E11" stroke="none">B</text>
+  </g>
+  <text x="180" y="112" text-anchor="middle" font-family="'Bodoni Moda', Didot, 'Times New Roman', serif" font-size="34" font-weight="500" letter-spacing="11" fill="#0C0E11">BEYZA</text>
+  <g fill="#6E1423">
+    <rect x="112" y="129" width="40" height=".8"/>
+    <rect x="208" y="129" width="40" height=".8"/>
+    <text x="180" y="133" text-anchor="middle" font-family="'Jost', 'Helvetica Neue', sans-serif" font-size="10" letter-spacing="5">SAAT</text>
+  </g>
+</svg>
