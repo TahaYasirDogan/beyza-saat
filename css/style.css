@@ -583,3 +583,6 @@ a.kart-sepet { display: flex; align-items: center; justify-content: center; }
 .ust.dolu .logo-alt { display: none; }
 .ust.dolu .logo-yazi { height: 60px; }
 @media (max-width: 860px) { .ust.dolu .logo-yazi { height: 52px; } }
+
+/* Telefonda (dikey ekran) hero videosunun sağ tarafı: kadran kenarı ve saat işaretleri */
+@media (max-aspect-ratio: 1/1) { .hero video, .hero .poster { object-position: 85% 50%; } }
