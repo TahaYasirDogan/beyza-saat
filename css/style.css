@@ -527,3 +527,22 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .sepet-liste img { width: 70px; height: 88px; }
   .sepet-liste .tutar { grid-column: 2; text-align: left; }
 }
+
+/* ============ Koleksiyon listesi (Zeran) ============ */
+.liste { background: var(--antrasit, #181C21); color: var(--platin, #ECEEF0); }
+.liste-ust { display: flex; flex-direction: column; gap: 18px; margin-bottom: clamp(36px, 5vw, 64px); }
+.liste-satirlar { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(236,238,240,.16); }
+.liste-satirlar li { border-bottom: 1px solid rgba(236,238,240,.16); }
+.liste-satirlar a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; align-items: center; gap: 24px; padding: clamp(22px, 2.6vw, 34px) 0; color: inherit; text-decoration: none; transition: padding .5s cubic-bezier(.2,.7,.2,1), color .3s; }
+.liste-satirlar h3 { font-family: var(--serif, 'Bodoni Moda', serif); font-weight: 500; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.liste-satirlar p { margin: 0; color: var(--gumus, #8E979F); font-size: 15px; line-height: 1.6; max-width: 46ch; }
+.liste-satirlar .ok { stroke: currentColor; fill: none; transition: transform .4s; }
+.liste-satirlar a:hover, .liste-satirlar a:focus-visible { padding-left: 14px; color: var(--lal-acik, #E9C9CF); }
+.liste-satirlar a:hover .ok { transform: translateX(6px); }
+.butik-dugmeler { display: flex; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .liste-satirlar a { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .liste-satirlar p { grid-column: 1; grid-row: 2; }
+  .liste-satirlar .ok { grid-row: 1 / span 2; grid-column: 2; }
+}
+.liste .etiket { color: var(--lal-acik); }

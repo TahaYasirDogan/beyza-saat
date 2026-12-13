@@ -1,6 +1,6 @@
 # Zeran Saat — Marka Kimliği
 
-> 13.12.2026: Marka adı Beyza → **Zeran** olarak değiştirildi.
+> 13.12.2026: Marka adı Beyza → **Zeran** olarak değiştirildi. Zeran gerçek bir işletmedir (Instagram @zeran.co): Samsun İlkadım, Namık Kemal Sk., 0546 138 49 55. Kuyumcu ve saat mağazası: naturel ve CVD pırlanta, mozanit, gümüş, zincir, kadın-erkek saat (Seiko, Bulova, G-Shock). Slogan: **"Zaman zarafetle parlar."** Site sahibin izniyle yapılıyor. Sitede yalnız işletmenin kendi söylediği bilgiler yer alır; atölye/üretim/kalibre gibi uydurma iddia yazılmaz.
 
 ## 1. Referans site ve neden
 
