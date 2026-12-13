@@ -1,143 +1,155 @@
-# Zeran logosunu SVG olarak üretir. Kullanım: python logo_uret.py CormorantGaramond-Bold.ttf cikti.svg
-# Font: Cormorant Garamond Bold (SIL OFL), Google Fonts. Harfler path olarak gömülür; font dosyası siteye eklenmez.
-"""Zeran logosunu SVG olarak üretir (Cormorant Garamond harf hatları path'e çevrilir)."""
+# Zeran logosunu SVG olarak üretir: orijinal logodan ölçülen kutulara göre.
+# Kullanım: python logo_uret2.py CormorantGaramond-Bold.ttf cikti.svg
+# Z, e, r, n: Cormorant Garamond Bold (SIL OFL) hatları, ölçülen kutulara oturtulur.
+# A: orijinaldeki kuyruklu biçimiyle elle çizilir.
 import math, random, sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
-FONT = sys.argv[1]
-CIKTI = sys.argv[2]
-t = TTFont(FONT)
-gs = t.getGlyphSet()
-cmap = t.getBestCmap()
-hmtx = t["hmtx"]
+FONT, CIKTI = sys.argv[1], sys.argv[2]
+t = TTFont(FONT); gs = t.getGlyphSet(); cmap = t.getBestCmap()
+BASE = 355.0
+# harf: (sol x, sağ x, üst y, alt y)  — 600x600 kutuda, orijinalden ölçüldü
+KUTU = {"Z": (60, 166, 209, 355), "e": (171, 244, 262, 357), "r": (248, 312, 261, 355), "n": (458, 561, 257, 355)}
 
-KELIME = "ZerAn"
-CAP = 150.0                      # Z yüksekliği (px, 600'lük kutuda)
-capH = t["OS/2"].sCapHeight or 630
-S = CAP / capH
-BASE = 356.0
-IZ = {"Z": 0, "e": -6, "r": -4, "A": -10, "n": -4}   # harf arası düzeltme (birim)
-
-# genişliği hedefe (≈480px) oturt
-ham = sum(hmtx[cmap[ord(ch)]][0] for ch in KELIME)
-S = 505.0 / ham
-IZ = {k: v * S / 0.24 for k, v in IZ.items()}
-genislik = (ham * S + sum(IZ.values())) / S
-x0 = 300 - genislik * S / 2 - 6
-
-yollar = []
-x = x0
-A_sag_ayak = None
-for ch in KELIME:
+def harf(ch):
     g = cmap[ord(ch)]
+    bp = BoundsPen(gs); gs[g].draw(bp); x0, y0, x1, y1 = bp.bounds
+    L, R, T, B = KUTU[ch]
+    sx = (R - L) / (x1 - x0); sy = (B - T) / (y1 - y0)
     pen = SVGPathPen(gs)
-    tp = TransformPen(pen, (S, 0, 0, -S, x, BASE))
-    gs[g].draw(tp)
-    yollar.append(pen.getCommands())
-    if ch == "A":
-        bp = BoundsPen(gs); gs[g].draw(bp)
-        xmin, ymin, xmax, ymax = bp.bounds
-        A_sag_ayak = (x + xmax * S, BASE)
-    x += hmtx[g][0] * S + IZ[ch]
+    gs[g].draw(TransformPen(pen, (sx, 0, 0, -sy, L - x0 * sx, B + y0 * sy)))
+    return pen.getCommands()
 
-ax, ay = A_sag_ayak
-# A'nın sağ ayağından n'nin altına kıvrılan kuyruk (incelen kalem darbesi)
-kuyruk = (f"M{ax-16:.1f},{ay-2:.1f} "
-          f"C{ax-4:.1f},{ay+22:.1f} {ax+24:.1f},{ay+44:.1f} {ax+62:.1f},{ay+42:.1f} "
-          f"C{ax+30:.1f},{ay+36:.1f} {ax+6:.1f},{ay+18:.1f} {ax-6:.1f},{ay-2:.1f} Z")
+yollar = [harf(c) for c in "Zern"]
 
-random.seed(7)
-# parıltılı kavis üzerinde noktalar
-noktalar = []
-for i in range(420):
-    u = random.random()
-    px = 70 + u * 480
-    # kavis: sol altta başlar, ortada en alçak, sağda yükselir
-    py = 438 + 62 * math.sin(math.pi * u * 0.9) - 34 * u + random.gauss(0, 4 + 13 * (1 - u) ** 1.5)
-    r = abs(random.gauss(0.9, 0.55)) + 0.2
-    op = min(1, 0.25 + random.random() * 0.75) * (0.45 + 0.55 * u)
-    noktalar.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.2f}" opacity="{op:.2f}"/>')
-# arka planda seyrek yıldız tozu
-for i in range(28):
-    a = random.random() * 2 * math.pi; d = 150 + random.random() * 120
-    px, py = 300 + math.cos(a) * d * 0.9, 250 + math.sin(a) * d * 0.7
-    if 170 < py < 380: continue
-    noktalar.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{0.5+random.random()*0.9:.2f}" opacity="{0.2+random.random()*0.4:.2f}"/>')
+# A (orijinalden): ince sol bacak + taban tırnağı, soldan taşan kavisli yatay çizgi,
+# kalın sağ bacak tabanı geçip n'nin altına kıvrılan kuyruğa dönüşür.
+A_dolgu = [
+    # kalın sağ bacak + kuyruk
+    "M369,211 L386,197 L446,334 C457,367 480,389 513,398 C469,403 437,386 424,350 Z",
+    # ince sol bacak
+    "M375,207 L379,215 L343,352 L337,352 Z",
+    # sol taban tırnağı
+    "M321,355 L357,355 L357,352 C349,351 345,349 343,345 L337,345 C334,349 329,351 321,352 Z",
+    # tepe ucu (hafif sola taşan sivri)
+    "M368,212 L383,198 L376,212 Z",
+]
+A_cizgi = "M347,314 C366,327 393,327 416,314"   # yatay çizgi (kavisli, soldan taşar)
 
-def yildiz(cx, cy, uzun, kisa, kalin):
-    return (f"M{cx},{cy-uzun} Q{cx+kalin*0.25},{cy-kalin*0.25} {cx+kisa},{cy} "
-            f"Q{cx+kalin*0.25},{cy+kalin*0.25} {cx},{cy+uzun} "
-            f"Q{cx-kalin*0.25},{cy+kalin*0.25} {cx-kisa},{cy} "
-            f"Q{cx-kalin*0.25},{cy-kalin*0.25} {cx},{cy-uzun} Z")
+random.seed(11)
+# kavis: soldan sönük başlar, ortada en alçak, sağda parlak ışık noktası
+def kavis_y(x):
+    u = (x - 70) / (545 - 70)
+    return 440 + 62 * math.sin(math.pi * u * 0.88) - 30 * u
+toz = []
+for i in range(1100):
+    u = random.random() ** 0.8
+    x = 70 + u * 490
+    yayilim = 5 + 26 * (1 - u) ** 1.1
+    y = kavis_y(x) + abs(random.gauss(0, yayilim)) * (1 if random.random() < .7 else -0.6)
+    r = abs(random.gauss(0.8, 0.5)) + 0.25
+    op = min(1, (0.2 + random.random() * 0.8) * (0.35 + 0.65 * u))
+    toz.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" opacity="{op:.2f}"/>')
+for i in range(24):  # seyrek yıldız tozu (üst bölge)
+    x, y = 90 + random.random() * 420, 70 + random.random() * 120
+    toz.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{0.5+random.random()*0.8:.2f}" opacity="{0.15+random.random()*0.35:.2f}"/>')
+
+pts = [(x, kavis_y(x)) for x in range(70, 548, 6)]
+kavis_yol = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+# şerit: sağa doğru kalınlaşan dolgu (üst kenar - alt kenar)
+ust = [(x, y - 0.6 - 3.4 * ((x - 70) / 478) ** 1.2) for x, y in pts]
+alt = [(x, y + 0.6 + 3.4 * ((x - 70) / 478) ** 1.2) for x, y in reversed(pts)]
+serit = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in ust + alt) + " Z"
+
+def isin(cx, cy, uz, en):
+    """dört kollu ince ışık (uz: dikey yarı boy, en: yatay yarı boy)"""
+    w = 1.6
+    return (f"M{cx},{cy-uz} L{cx+w},{cy-w} L{cx+en},{cy} L{cx+w},{cy+w} "
+            f"L{cx},{cy+uz} L{cx-w},{cy+w} L{cx-en},{cy} L{cx-w},{cy-w} Z")
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="ZerAn">
   <defs>
-    <linearGradient id="za-yazi" x1="0" y1="200" x2="0" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F8E7A8"/>
-      <stop offset=".38" stop-color="#E2B964"/>
-      <stop offset=".62" stop-color="#C8973F"/>
-      <stop offset=".8" stop-color="#F1D38A"/>
-      <stop offset="1" stop-color="#9C7330"/>
+    <linearGradient id="za-yazi" x1="0" y1="198" x2="0" y2="402" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBEBB0"/>
+      <stop offset=".3" stop-color="#E9C46F"/>
+      <stop offset=".55" stop-color="#C9973D"/>
+      <stop offset=".72" stop-color="#F4D88F"/>
+      <stop offset=".86" stop-color="#C08E3A"/>
+      <stop offset="1" stop-color="#8E6829"/>
     </linearGradient>
     <linearGradient id="za-cember" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F6DE97"/>
-      <stop offset=".3" stop-color="#C8963E"/>
-      <stop offset=".55" stop-color="#F3D58C"/>
-      <stop offset=".8" stop-color="#A97D33"/>
-      <stop offset="1" stop-color="#E9C676"/>
+      <stop offset="0" stop-color="#F8E29C"/>
+      <stop offset=".28" stop-color="#C38F38"/>
+      <stop offset=".5" stop-color="#F6DA92"/>
+      <stop offset=".75" stop-color="#A27630"/>
+      <stop offset="1" stop-color="#EDCB7B"/>
     </linearGradient>
-    <radialGradient id="za-zemin" cx=".5" cy=".42" r=".6">
-      <stop offset="0" stop-color="#17130E"/>
-      <stop offset="1" stop-color="#050403"/>
+    <radialGradient id="za-zemin" cx=".5" cy=".4" r=".62">
+      <stop offset="0" stop-color="#1A1610"/>
+      <stop offset=".7" stop-color="#0A0806"/>
+      <stop offset="1" stop-color="#040302"/>
     </radialGradient>
     <radialGradient id="za-isik">
-      <stop offset="0" stop-color="#FFF6D6" stop-opacity="1"/>
-      <stop offset=".25" stop-color="#F5C96A" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#F5C96A" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FFF8E0"/>
+      <stop offset=".2" stop-color="#FFD98A" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#E9A93F" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#E9A93F" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="za-kavis" x1="70" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#E7B95C" stop-opacity="0"/>
-      <stop offset=".55" stop-color="#E7B95C" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#FFF1C4" stop-opacity="1"/>
+    <linearGradient id="za-kavis" x1="70" y1="0" x2="548" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C99645" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#D9A752" stop-opacity=".55"/>
+      <stop offset=".75" stop-color="#F0C46C" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFF3CF"/>
     </linearGradient>
-    <filter id="za-parlama" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.2" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <clipPath id="za-daire"><circle cx="300" cy="300" r="286"/></clipPath>
+    <filter id="za-bulanik" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="za-yumusak" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="za-yazi-isik" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+      <feFlood flood-color="#E2A84A" flood-opacity=".35"/><feComposite in2="b" operator="in" result="p"/>
+      <feMerge><feMergeNode in="p"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <circle cx="300" cy="300" r="300" fill="url(#za-cember)"/>
-  <circle cx="300" cy="300" r="286" fill="url(#za-zemin)"/>
-  <circle cx="300" cy="300" r="286" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
-  <g fill="#F2CF7E">{''.join(noktalar)}</g>
-  <path d="M76,438 C200,522 420,502 548,418" fill="none" stroke="url(#za-kavis)" stroke-width="3" stroke-linecap="round" filter="url(#za-parlama)"/>
-  <path d="M120,456 C240,514 420,492 536,424" fill="none" stroke="url(#za-kavis)" stroke-width=".9" opacity=".6"/>
-  <circle cx="540" cy="420" r="30" fill="url(#za-isik)"/>
-  <path d="{yildiz(540,420,14,22,2)}" fill="#FFF6D8"/>
-  <g fill="url(#za-yazi)" filter="url(#za-parlama)">
-    {''.join(f'<path d="{p}"/>' for p in yollar)}
-    <path d="{kuyruk}"/>
+  <circle cx="300" cy="300" r="287" fill="url(#za-zemin)"/>
+  <circle cx="300" cy="300" r="287" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2.5"/>
+
+  <g id="za-kavis-grubu" clip-path="url(#za-daire)">
+    <path d="{kavis_yol}" fill="none" stroke="url(#za-kavis)" stroke-width="34" opacity=".45" filter="url(#za-bulanik)"/>
+    <path d="{kavis_yol}" fill="none" stroke="url(#za-kavis)" stroke-width="9" opacity=".85" filter="url(#za-yumusak)"/>
+    <path d="{serit}" fill="url(#za-kavis)"/>
+    <g fill="#F4D389">{''.join(toz)}</g>
+    <circle cx="545" cy="423" r="48" fill="url(#za-isik)"/>
+    <path d="{isin(545,423,16,40)}" fill="#FFF6DA"/>
+    <circle cx="545" cy="423" r="3.2" fill="#FFFFFF"/>
   </g>
-  <circle cx="474" cy="160" r="40" fill="url(#za-isik)"/>
-  <path d="{yildiz(474,160,62,4.5,3)}" fill="#FFF3CC"/>
-  <path d="{yildiz(474,160,4.5,48,3)}" fill="#FFF3CC"/>
-  <path d="{yildiz(474,160,14,3,2)}" fill="#FFF8E0" transform="rotate(45 474 160)"/>
-  <circle cx="474" cy="160" r="7" fill="#FFFFFF"/>
-  <circle cx="520" cy="178" r="2.6" fill="#F9DE97"/><circle cx="500" cy="200" r="1.8" fill="#F9DE97"/><circle cx="438" cy="104" r="1.6" fill="#F9DE97"/>
+
+  <g fill="url(#za-yazi)" filter="url(#za-yazi-isik)">
+    {''.join(f'<path d="{p}"/>' for p in yollar)}
+    {''.join(f'<path d="{p}"/>' for p in A_dolgu)}
+    <path d="{A_cizgi}" fill="none" stroke="url(#za-yazi)" stroke-width="3.3" stroke-linecap="round"/>
+  </g>
+
+  <g id="za-parilti">
+    <circle cx="477" cy="160" r="56" fill="url(#za-isik)"/>
+    <path d="{isin(477,160,58,46)}" fill="#FFF3CC"/>
+    <path d="{isin(477,160,10,10)}" fill="#FFFFFF" transform="rotate(45 477 160)"/>
+    <circle cx="477" cy="160" r="4.5" fill="#FFFFFF"/>
+    <circle cx="501" cy="197" r="2.6" fill="#F9DE97"/><circle cx="521" cy="176" r="1.8" fill="#F9DE97" opacity=".8"/><circle cx="412" cy="106" r="1.6" fill="#F9DE97" opacity=".7"/>
+  </g>
 </svg>
 '''
 open(CIKTI, "w").write(svg)
-# Şeffaf zeminli yazı sürümü (üst menü için): yalnız yazı, kuyruk ve parıltı
-import re
-defs = svg[svg.index("<defs>"):svg.index("</defs>")+7]
-yazi = svg[svg.index('<g fill="url(#za-yazi)"'):svg.index("</g>", svg.index('<g fill="url(#za-yazi)"'))+4]
-parilti = svg[svg.index('<circle cx="474" cy="160" r="40"'):svg.index("</svg>")]
-yazi_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 100 540 330" role="img" aria-label="ZerAn">
-  {defs}
-  {yazi}
-  {parilti}</svg>
-'''
-open(CIKTI.replace(".svg", "-yazi.svg"), "w").write(yazi_svg)
-print("A sağ ayak", A_sag_ayak, "genişlik px", genislik * S)
+
+# Şeffaf zeminli yazı sürümü (üst menü): yazı + parıltı + kavis
+defs = svg[svg.index("<defs>"):svg.index("</defs>") + 7]
+yazi = svg[svg.index('<g fill="url(#za-yazi)"'):svg.index('<g id="za-parilti">')]
+parilti = svg[svg.index('<g id="za-parilti">'):svg.index("</svg>")]
+kavis = svg[svg.index('<g id="za-kavis-grubu"'):svg.index('<g fill="url(#za-yazi)"')]
+kavis_acik = kavis.replace(' clip-path="url(#za-daire)"', "")
+open(CIKTI.replace(".svg", "-yazi.svg"), "w").write(
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 92 548 412" role="img" aria-label="ZerAn">\n  {defs}\n  {kavis_acik}{yazi}{parilti}</svg>\n')
+print("tamam")
