@@ -112,7 +112,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ============ Üst menü ============ */
 .ust {
-  position: fixed; left: 0; right: 0; top: 38px; z-index: 30;
+  position: fixed; left: 0; right: 0; top: var(--duyuru-h, 38px); z-index: 30;
   color: var(--platin);
   transition: background .6s var(--yavas), top .5s var(--yavas);
 }
@@ -165,7 +165,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ============ Hero ============ */
 .hero {
-  position: relative; height: 100vh; min-height: 640px; max-height: 1100px;
+  position: relative; min-height: 520px; max-height: 1100px;
+  height: calc(100vh - var(--duyuru-h, 38px));
+  height: calc(100svh - var(--duyuru-h, 38px));
   color: var(--platin); overflow: hidden; background: var(--murekkep);
 }
 .hero video, .hero .poster {

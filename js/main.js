@@ -30,6 +30,12 @@
   }
 
   /* ---------- Üst menü ---------- */
+  /* Kırmızı şeridin gerçek yüksekliği: hero ekrana tam sığsın, üst menü şeridin altında başlasın */
+  const duyuruEl = document.querySelector(".duyuru");
+  const duyuruOlc = () => document.documentElement.style.setProperty("--duyuru-h", (duyuruEl ? duyuruEl.offsetHeight : 0) + "px");
+  duyuruOlc();
+  addEventListener("resize", duyuruOlc);
+
   const ust = document.querySelector(".ust");
   const hero = document.querySelector(".hero");
   const kaydir = () => ust.classList.toggle("dolu", scrollY > (hero ? hero.offsetHeight - 120 : 40));
