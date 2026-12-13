@@ -1,4 +1,6 @@
-# Beyza Saat — Marka Kimliği
+# Zeran Saat — Marka Kimliği
+
+> 13.12.2026: Marka adı Beyza → **Zeran** olarak değiştirildi.
 
 ## 1. Referans site ve neden
 
@@ -10,24 +12,24 @@
 | A. Lange & Söhne | Neredeyse siyah-beyaz, özel serif başlık + Univers. Çok sade, soğuk. |
 | **Vacheron Constantin** | **Sıcak fildişi zemin (#FFFDFB), koyu kahve (#412C17), bronz (#776251).** Başlıklar serif (Prelo), gövde grotesk (Söhne). Etiketler 12px, büyük harf, 2.4px harf aralığı. Tam ekran ürün videosu, sonra miras → zanaat → sanat → butik → hizmet sırası. |
 
-**Seçilen referans: Vacheron Constantin.** En sıcak ve en "maison" hissi veren dil o. Fildişi zemin "Beyza" adıyla (beyaz, ak, aydınlık) doğrudan örtüşüyor. Yapıyı ve tonu alıyoruz; yazı tiplerini, metinleri ve görselleri almıyoruz.
+**Seçilen referans: Vacheron Constantin.** En sıcak ve en "maison" hissi veren dil o. Yapıyı ve tonu alıyoruz; yazı tiplerini, metinleri ve görselleri almıyoruz.
 
 ## 1b. İkinci tur (13.12.2026): krem palet bırakıldı
 
-Kullanıcı krem/fildişi istemedi. Renk açısından ek olarak bakılan siteler: H. Moser & Cie (siyah-beyaz, Inter, altın-kahve vurgu), Audemars Piguet (siyah-beyaz, Helvetica, küçük petrol yeşili vurgu). Sonuç: üst segment siteler ya siyah-beyaz ya sıcak krem. Beyza ikisinden de ayrışmak için **koyu lâl (garnet)** rengini marka rengi yapar; bu renk incelenen sitelerin hiçbirinde yok ve hero videosundaki saatin saniye ibresinden geliyor.
+Kullanıcı krem/fildişi istemedi. Renk açısından ek olarak bakılan siteler: H. Moser & Cie (siyah-beyaz, Inter, altın-kahve vurgu), Audemars Piguet (siyah-beyaz, Helvetica, küçük petrol yeşili vurgu). Sonuç: üst segment siteler ya siyah-beyaz ya sıcak krem. Zeran ikisinden de ayrışmak için **koyu lâl (garnet)** rengini marka rengi yapar; bu renk incelenen sitelerin hiçbirinde yok ve hero videosundaki saatin saniye ibresinden geliyor.
 
 ## 2. Marka fikri
 
-**"Zamanın en saf hâli."** Beyza: ak, aydınlık, berrak. Bembeyaz kadran + tek bir lâl saniye ibresi markanın imzasıdır. Gösterişsiz lüks: az ama kusursuz.
+**"Zamanın en saf hâli."** Bembeyaz kadran + tek bir lâl saniye ibresi markanın imzasıdır. Gösterişsiz lüks: az ama kusursuz.
 
 Ses tonu: sakin, kısa cümleler, abartı yok.
 
 ## 3. Logo
 
-`assets/logo/beyza-logo.svg`, `assets/logo/beyza-monogram.svg`
+`assets/logo/zeran-logo.svg`, `assets/logo/zeran-monogram.svg`
 
-- **Monogram:** ince kasa çemberi, içinde Bodoni **B**, saat 12 konumunda lâl elmas (kurma kolu / 12 indeksi).
-- **Yazı:** `BEYZA` Bodoni Moda 500, geniş harf aralığı (0.3em).
+- **Monogram:** ince kasa çemberi, içinde Bodoni **Z**, saat 12 konumunda lâl elmas (kurma kolu / 12 indeksi).
+- **Yazı:** `ZERAN` Bodoni Moda 500, geniş harf aralığı (0.3em).
 - **Alt satır:** `SAAT` Jost, iki yanında ince lâl çizgi.
 - Koyu zeminde platin, açık zeminde mürekkep.
 

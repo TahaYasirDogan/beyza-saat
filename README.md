@@ -1,6 +1,6 @@
-# Beyza Saat — web sitesi
+# Zeran Saat — web sitesi
 
-Üst segment saat markası Beyza Saat'in sitesi. Şu an yalnızca ana sayfa var.
+Üst segment saat markası Zeran Saat'in sitesi. Şu an yalnızca ana sayfa var.
 
 - `index.html` — ana sayfa
 - `css/style.css` — tüm stiller (renk/yazı değişkenleri en üstte)

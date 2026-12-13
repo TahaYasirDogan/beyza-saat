@@ -1,4 +1,4 @@
-/* Beyza Saat — ana sayfa davranışları */
+/* Zeran Saat — ana sayfa davranışları */
 (() => {
   "use strict";
 
@@ -106,7 +106,7 @@
 
   /* ---------- Sepet (ön yüz; ödeme sayfası henüz yok) ---------- */
   const tl = n => n.toLocaleString("tr-TR") + " TL";
-  const ANAHTAR = "beyza-sepet";
+  const ANAHTAR = "zeran-sepet";
   let sepet = [];
   try { sepet = JSON.parse(localStorage.getItem(ANAHTAR) || "[]"); if (!Array.isArray(sepet)) sepet = []; } catch (e) { sepet = []; }
   const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(sepet)); } catch (e) {} };
