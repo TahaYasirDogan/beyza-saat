@@ -12,6 +12,10 @@
   --lal: #6E1423;          /* marka rengi: koyu nar/garnet */
   --lal-acik: #E9C9CF;     /* koyu zeminde lâl tonu */
   --lal-parlak: #B0283D;   /* küçük vurgular */
+  --altin: #CFA757;        /* logodaki altın: koyu zeminde vurgu */
+  --altin-acik: #E9D89A;   /* altın parıltı, koyu zeminde vurgu metni */
+  --altin-koyu: #97763B;   /* açık zeminde altın ikon/çizgi */
+  --altin-isik: linear-gradient(100deg, #97763B 0%, #CFA757 30%, #F3E3A8 50%, #CFA757 70%, #97763B 100%);
 
   --serif: "Bodoni Moda", "Didot", "Times New Roman", serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
@@ -140,16 +144,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .araclar .ikon-btn { display: inline-flex; padding: 6px 0; }
 
 .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; gap: 9px; }
-.logo-mono { width: 30px; height: 34px; transition: .5s var(--yavas); }
+.logo-mono { width: 40px; height: 40px; border-radius: 50%; display: block; transition: .5s var(--yavas); box-shadow: 0 0 0 1px rgba(207,167,87,.35); }
 .logo-ad {
-  font-family: var(--serif); font-weight: 500; font-size: 27px; letter-spacing: .3em;
-  margin-right: -.3em;
+  font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: .06em;
+  margin-right: -.06em;
+  background: var(--altin-isik); background-size: 200% 100%; background-position: 50% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position 1.2s var(--yavas);
 }
 .logo-alt {
   display: flex; align-items: center; gap: 10px;
   font-size: 8.5px; letter-spacing: .5em; margin-right: -.5em; font-weight: 400;
 }
-.logo-alt::before, .logo-alt::after { content: ""; width: 22px; height: 1px; background: var(--lal-parlak); }
+.logo-alt::before, .logo-alt::after { content: ""; width: 22px; height: 1px; background: var(--altin); }
+.logo:hover .logo-ad { background-position: 0 0; }
+.logo-alt { color: var(--altin-acik); }
 .ust.dolu .logo-mono { width: 0; height: 0; opacity: 0; }
 .ust.dolu .logo { gap: 6px; }
 .menu-ac { display: none; }
@@ -174,9 +183,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px;
 }
 .hero .etiket { color: var(--platin); margin-bottom: 28px; }
-.hero .etiket::before { background: var(--lal-parlak); }
+.hero .etiket::before { background: var(--altin); }
 .hero h1 { max-width: 11ch; }
-.hero h1 em { color: var(--lal-acik); }
+.hero h1 em { background: var(--altin-isik); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 .hero-alt { display: flex; flex-direction: column; align-items: flex-end; gap: 28px; text-align: right; }
 .hero-alt p { margin: 0; max-width: 24em; color: rgba(236,238,240,.85); }
 .hero .etiket, .hero-alt p { text-shadow: 0 1px 14px rgba(12,14,17,.7); }
@@ -207,7 +216,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .manifesto .baslik { max-width: 18ch; margin: 28px auto 0; }
 .manifesto .baslik em { color: var(--lal); }
 .manifesto .metin { margin: 36px auto 44px; }
-.ayrac { width: 1px; height: 72px; background: var(--lal); margin: 0 auto 36px; }
+.ayrac { width: 1px; height: 72px; background: var(--altin); margin: 0 auto 36px; }
 
 /* ============ Öne çıkan model (lâl bant) ============ */
 .yeni { background: var(--lal); color: var(--platin); }
@@ -216,7 +225,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .yeni-gorsel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; transition: transform 2.4s var(--yavas); }
 .yeni-gorsel:hover img { transform: scale(1.03); }
 .yeni-metin { padding: clamp(60px, 7vw, 120px) var(--kenar); display: flex; flex-direction: column; justify-content: center; }
-.yeni .etiket { color: var(--lal-acik); }
+.yeni .etiket { color: var(--altin-acik); }
+.yeni .etiket::before { background: var(--altin); }
 .yeni .baslik { margin: 24px 0 26px; }
 .yeni .metin { color: rgba(236,238,240,.8); }
 .ozellikler { margin: 40px 0 48px; border-top: 1px solid rgba(236,238,240,.22); }
@@ -224,7 +234,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: grid; grid-template-columns: 11em 1fr; gap: 20px;
   padding: 15px 0; border-bottom: 1px solid rgba(236,238,240,.22); font-size: 15px;
 }
-.ozellikler dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--lal-acik); padding-top: 3px; }
+.ozellikler dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--altin-acik); padding-top: 3px; }
 .ozellikler dd { margin: 0; }
 .fiyat-satir { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
 
@@ -252,8 +262,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ============ Zanaat ============ */
 .zanaat { background: var(--murekkep); color: var(--platin); }
-.zanaat .etiket, .atolye .etiket, .butik-metin .etiket { color: var(--lal-acik); }
-.zanaat .etiket::before, .atolye .etiket::before, .butik-metin .etiket::before { background: var(--lal-parlak); }
+.zanaat .etiket, .atolye .etiket, .butik-metin .etiket { color: var(--altin-acik); }
+.zanaat .etiket::before, .atolye .etiket::before, .butik-metin .etiket::before { background: var(--altin); }
 .zanaat-ust { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 80px; }
 .zanaat-ust .metin { color: rgba(236,238,240,.66); justify-self: end; }
 .zanaat-ust .baslik { margin-top: 20px; }
@@ -280,7 +290,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .atolye::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,14,17,.9) 0%, rgba(12,14,17,.45) 55%, rgba(12,14,17,.15) 100%); }
 .atolye .ic { position: relative; z-index: 1; width: 100%; padding: 0 var(--kenar) clamp(70px, 10vw, 140px); }
 .atolye blockquote { margin: 26px 0 0; max-width: 17ch; }
-.atolye blockquote em { color: var(--lal-acik); }
+.atolye blockquote em { color: var(--altin); }
 .atolye cite { display: block; margin-top: 34px; font-style: normal; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gumus); }
 
 /* ============ Maison ============ */
@@ -311,7 +321,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hizmet:last-child { border-right: 0; }
 .hizmet:hover { background: var(--platin); }
-.hizmet svg { width: 40px; height: 40px; stroke: var(--lal); fill: none; stroke-width: .9; }
+.hizmet svg { width: 40px; height: 40px; stroke: var(--altin-koyu); fill: none; stroke-width: .9; }
 .hizmet h3 { font-family: var(--serif); font-weight: 400; font-size: 27px; margin: 6px 0 0; line-height: 1.15; }
 .hizmet p { margin: 0; color: var(--celik); font-size: 15px; flex: 1; }
 .hizmet .baglanti { align-self: flex-start; }
@@ -322,7 +332,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .butik-gorsel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .butik-metin { padding: clamp(60px, 8vw, 130px) var(--kenar); display: flex; flex-direction: column; justify-content: center; }
 .butik-metin .baslik { margin: 22px 0 28px; }
-.butik-metin .baslik em { color: var(--lal-acik); }
+.butik-metin .baslik em { color: var(--altin); }
 .butik-metin .metin { color: rgba(236,238,240,.7); }
 .adres { margin: 40px 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 14px; color: rgba(236,238,240,.82); }
 .adres strong { display: block; font-weight: 400; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gumus); margin-bottom: 8px; }
@@ -341,7 +351,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bulten .tesekkur { font-family: var(--serif); font-style: italic; font-size: 24px; margin-top: 36px; display: none; color: var(--lal); }
 
 /* ============ Alt bilgi ============ */
-.alt { background: var(--murekkep); color: rgba(236,238,240,.7); padding: 100px var(--kenar) 36px; font-size: 14px; border-top: 3px solid var(--lal); }
+.alt { background: var(--murekkep); color: rgba(236,238,240,.7); padding: 100px var(--kenar) 36px; font-size: 14px; border-top: 3px solid var(--altin); }
 .alt-ust { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0,1fr)); gap: 40px; padding-bottom: 80px; border-bottom: 1px solid rgba(236,238,240,.12); }
 .alt .logo { align-items: flex-start; color: var(--platin); }
 .alt .logo-ad, .alt .logo-alt { margin-right: 0; }
@@ -471,7 +481,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 28px;
 }
 .guven li { display: flex; gap: 16px; align-items: flex-start; }
-.guven svg { width: 30px; height: 30px; flex: none; stroke: var(--lal); fill: none; stroke-width: 1.1; stroke-linejoin: round; }
+.guven svg { width: 30px; height: 30px; flex: none; stroke: var(--altin-koyu); fill: none; stroke-width: 1.1; stroke-linejoin: round; }
 .guven strong { display: block; font-weight: 400; font-size: 15px; }
 .guven span { display: block; font-size: 13px; color: var(--celik); margin-top: 2px; line-height: 1.5; }
 
@@ -537,7 +547,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .liste-satirlar h3 { font-family: var(--serif, 'Bodoni Moda', serif); font-weight: 500; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
 .liste-satirlar p { margin: 0; color: var(--gumus, #8E979F); font-size: 15px; line-height: 1.6; max-width: 46ch; }
 .liste-satirlar .ok { stroke: currentColor; fill: none; transition: transform .4s; }
-.liste-satirlar a:hover, .liste-satirlar a:focus-visible { padding-left: 14px; color: var(--lal-acik, #E9C9CF); }
+.liste-satirlar a:hover, .liste-satirlar a:focus-visible { padding-left: 14px; color: var(--altin-acik); }
 .liste-satirlar a:hover .ok { transform: translateX(6px); }
 .butik-dugmeler { display: flex; gap: 14px; flex-wrap: wrap; }
 @media (max-width: 860px) {
@@ -545,4 +555,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .liste-satirlar p { grid-column: 1; grid-row: 2; }
   .liste-satirlar .ok { grid-row: 1 / span 2; grid-column: 2; }
 }
-.liste .etiket { color: var(--lal-acik); }
+.liste .etiket { color: var(--altin-acik); }
+.liste .etiket::before { background: var(--altin); }
+.liste-satirlar h3 em { color: var(--altin); }
+.liste-satirlar a:hover .ok { color: var(--altin); }
+
+/* ============ Altın (logodan) ============ */
+.alt .logo-mono { width: 64px; height: 64px; margin-bottom: 6px; }
+.alt h4 { color: var(--altin-acik); }
+.alt a:hover { color: var(--altin-acik); }
+.dugme.acik:hover span { color: var(--murekkep); }
+.hero .dugme.acik { border-color: rgba(207,167,87,.7); }
+.hero .dugme.acik::before { background: var(--altin); }
+.duyuru a { color: var(--altin-acik); }
+.sepet-say { background: var(--altin); color: var(--murekkep); }
