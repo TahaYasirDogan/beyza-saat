@@ -4,6 +4,23 @@
 
   const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+
+  /* ---------- Sayfa içi bağlantılar: adrese #bolum yazma, açılışta en üstten başla ---------- */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+    scrollTo(0, 0);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains("skip")) return;
+    const id = a.getAttribute("href").slice(1);
+    e.preventDefault();
+    if (!id) { scrollTo({ top: 0, behavior: azHareket ? "auto" : "smooth" }); return; }
+    const hedef = document.getElementById(id);
+    if (hedef) hedef.scrollIntoView({ behavior: azHareket ? "auto" : "smooth" });
+  });
+
   /* ---------- Butikte canlı saat (Samsun, Türkiye saati) ---------- */
   const canliEl = document.querySelector("[data-saat-canli]");
   if (canliEl) {
