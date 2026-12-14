@@ -588,3 +588,37 @@ a.kart-sepet { display: flex; align-items: center; justify-content: center; }
 
 /* Telefonda (dikey ekran) hero videosunun sağ tarafı: kadran kenarı ve saat işaretleri */
 @media (max-aspect-ratio: 1/1) { .hero video, .hero .poster { object-position: 85% 50%; } }
+
+/* ============ Altyapı: siteye eklenebilecek özellikler ============ */
+.altyapi { background: var(--murekkep); color: var(--platin); border-top: 1px solid rgba(207,167,87,.25); }
+.altyapi .etiket { color: var(--altin-acik); }
+.altyapi .etiket::before { background: var(--altin); }
+.altyapi-ust { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: clamp(56px, 7vw, 96px); }
+.altyapi-ust .baslik { margin-top: 20px; max-width: 14ch; }
+.altyapi-ust .baslik em { background: var(--altin-isik); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.altyapi-ust .metin { color: rgba(236,238,240,.66); justify-self: end; }
+.altyapi-izgara {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  border-top: 1px solid rgba(236,238,240,.14); border-left: 1px solid rgba(236,238,240,.14);
+}
+.altyapi-kart {
+  position: relative; display: flex; flex-direction: column; gap: 16px;
+  padding: 44px clamp(20px, 2.6vw, 42px) 48px;
+  border-right: 1px solid rgba(236,238,240,.14); border-bottom: 1px solid rgba(236,238,240,.14);
+  transition: background .6s var(--yavas);
+}
+.altyapi-kart:hover { background: var(--antrasit); }
+.altyapi-kart.vurgu { background: linear-gradient(160deg, rgba(110,20,35,.55) 0%, rgba(24,28,33,.9) 70%); }
+.altyapi-kart .no { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--altin); line-height: 1; }
+.altyapi-kart svg { width: 40px; height: 40px; stroke: var(--altin); fill: none; stroke-width: .9; margin-top: 10px; }
+.altyapi-kart h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 4px 0 0; line-height: 1.15; font-optical-sizing: none; font-variation-settings: "opsz" 11; }
+.altyapi-kart p { margin: 0; font-size: 15px; color: rgba(236,238,240,.66); }
+.rozet-yz {
+  position: absolute; top: 40px; right: clamp(20px, 2.6vw, 42px);
+  font-size: 10px; letter-spacing: .22em; padding: 5px 9px 4px;
+  color: var(--murekkep); background: var(--altin-isik); background-size: 200% 100%;
+}
+.altyapi-not { margin: 56px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2vw, 26px); color: var(--altin-acik); max-width: 30ch; }
+@media (max-width: 1100px) { .altyapi-izgara { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 860px) { .altyapi-ust { grid-template-columns: 1fr; gap: 28px; } .altyapi-ust .metin { justify-self: start; } }
+@media (max-width: 560px) { .altyapi-izgara { grid-template-columns: 1fr; } }
